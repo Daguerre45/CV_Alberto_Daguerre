@@ -259,9 +259,61 @@ button {
   width: 15px;
   height: 15px;
 }
+.btn-print .chevron {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s ease;
+}
+.pdf-dropdown.open .btn-print .chevron {
+  transform: rotate(180deg);
+}
 .btn-print:hover {
   border-color: var(--cyan);
   color: var(--cyan);
+}
+
+.pdf-dropdown {
+  position: relative;
+}
+.pdf-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 245px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 950;
+}
+.pdf-dropdown.open .pdf-menu {
+  display: flex;
+}
+.pdf-menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: left;
+  transition: background 0.18s ease;
+}
+.pdf-menu-item:hover {
+  background: rgba(34, 211, 238, 0.1);
+}
+.pdf-item-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pdf-item-sub {
+  font-size: 0.75rem;
+  color: var(--text-dim);
 }
 
 .hamburger {
@@ -1365,41 +1417,195 @@ button {
 }
 
 /* ==========================================================================
-   Print / PDF Export Styles
+   Print / PDF Export Styles (CV Largo)
    ========================================================================== */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
 @media print {
   :root {
     --bg: #ffffff;
     --bg-alt: #ffffff;
     --surface: #ffffff;
+    --surface-solid: #ffffff;
     --text: #0f172a;
     --text-muted: #334155;
     --text-dim: #475569;
     --border: #cbd5e1;
+    --cyan: #0891b2;
+    --indigo: #4f46e5;
+    --emerald: #059669;
+    --gold: #b45309;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
   }
   body {
     background: #ffffff !important;
     color: #0f172a !important;
+    font-size: 9.5pt;
+    line-height: 1.45;
   }
   .navbar, .neural-canvas, .hero-glow, .scroll-indicator, .scroll-progress,
-  .hero-cta, .skills-filter, .btn-link, .copy-hint, .toast {
+  .hero-cta, .skills-filter, .btn-link, .copy-hint, .toast,
+  .profile-scanline, .spotlight-card::before, .cursor {
     display: none !important;
+  }
+  .gradient-text,
+  .kpi-number {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  .kpi-number {
+    color: #4f46e5 !important;
+    -webkit-text-fill-color: #4f46e5 !important;
+    font-size: 1.65rem !important;
+  }
+  .container {
+    max-width: 100%;
+    padding: 0;
   }
   .hero {
     min-height: auto;
-    padding: 20px 0;
+    padding: 0 0 18px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.55fr 0.65fr !important;
+    gap: 20px;
+    align-items: start;
+  }
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  .hero-greeting {
+    font-size: 0.95rem;
+  }
+  .hero-summary {
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .profile-card {
+    padding: 10px;
+    border-radius: 12px;
+  }
+  .profile-frame {
+    aspect-ratio: 4 / 3.8;
+    margin-bottom: 10px;
+  }
+  .meta-row {
+    font-size: 0.75rem;
+    padding-bottom: 5px;
   }
   .section {
-    padding: 24px 0;
+    padding: 18px 0;
   }
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
+  .section-alt {
+    border: none;
+  }
+  .section-header {
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: 1.45rem;
+    margin-bottom: 4px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    padding: 12px;
+  }
+  .pipeline-box {
+    padding: 16px;
+    break-inside: avoid;
+  }
+  .pipeline-flow {
+    flex-direction: row !important;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .pipe-node {
+    padding: 8px 10px;
+  }
+  .timeline {
+    padding-left: 18px;
+    gap: 14px;
+  }
+  .timeline-item {
+    padding: 14px 16px;
+    break-inside: avoid;
+  }
+  .subprojects-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px;
+  }
+  .subproject-card {
+    padding: 10px;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .skill-group {
+    padding: 12px;
+    break-inside: avoid;
+  }
+  .lang-soft-grid {
+    grid-template-columns: 1fr 1.3fr !important;
+    gap: 12px;
+    break-inside: avoid;
+  }
+  .edu-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .edu-card {
+    padding: 12px;
+    break-inside: avoid;
+  }
+  .certs-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px;
+  }
+  .cert-card {
+    padding: 8px 10px;
+    break-inside: avoid;
   }
   .cert-extra {
     display: flex !important;
   }
   .extra-content {
     display: block !important;
+  }
+  .extra-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px;
+  }
+  .contact-box {
+    grid-template-columns: 1fr 1.2fr !important;
+    padding: 16px;
+    gap: 16px;
+    break-inside: avoid;
+  }
+  .contact-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px;
+  }
+  .js-ready .reveal,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

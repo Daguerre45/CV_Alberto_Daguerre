@@ -298,7 +298,33 @@
     });
   });
 
-  document.getElementById('printBtn')?.addEventListener('click', () => {
+  const pdfDropdown = document.getElementById('pdfDropdown');
+  const pdfMenuBtn = document.getElementById('pdfMenuBtn');
+  const printLongBtn = document.getElementById('printLongBtn');
+
+  pdfMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = pdfDropdown.classList.toggle('open');
+    pdfMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (pdfDropdown && !pdfDropdown.contains(e.target)) {
+      pdfDropdown.classList.remove('open');
+      pdfMenuBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  printLongBtn?.addEventListener('click', () => {
+    pdfDropdown?.classList.remove('open');
+    pdfMenuBtn?.setAttribute('aria-expanded', 'false');
+    // Ensure all counters show final values before printing
+    document.querySelectorAll('.counter').forEach((counter) => {
+      const target = parseInt(counter.getAttribute('data-target'), 10);
+      if (!isNaN(target)) {
+        counter.textContent = target >= 1000 ? target.toLocaleString('es-ES') : String(target);
+      }
+    });
     window.print();
   });
 
