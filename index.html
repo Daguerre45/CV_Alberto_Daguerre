@@ -1,83 +1,675 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta content="IE=edge" http-equiv="X-UA-Compatible">
-  <meta content="width=device-width,initial-scale=1" name="viewport">
-  <meta content="description" name="description">
-  <meta name="google" content="notranslate" />
-  <meta content="Mashup templates have been developped by Orson.io team" name="author">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alberto Daguerre Torres — AI Engineer | LLM Applications, Speech-to-Text and Automation. Portfolio y CV interactivo." />
+  <meta name="author" content="Alberto Daguerre Torres" />
+  <meta property="og:title" content="Alberto Daguerre Torres — AI Engineer" />
+  <meta property="og:description" content="AI Engineer especializado en aplicaciones LLM, Speech-to-Text y automatización en producción. Ganador Best Innovator 2026 en Samsung." />
+  <meta property="og:type" content="website" />
+  <title>Alberto Daguerre Torres — AI Engineer</title>
 
-  <!-- Disable tap highlight on IE -->
-  <meta name="msapplication-tap-highlight" content="no">
-  
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-icon-180x180.png">
-  <link href="./assets/favicon.ico" rel="icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-icon-180x180.png" />
+  <link rel="icon" type="image/png" href="./assets/apple-icon-180x180.png" />
 
-  <title>CV Alberto Daguerre</title>  
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-<link href="./main.3f6952e4.css" rel="stylesheet"></head>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<body class="minimal">
-<div id="site-border-left"></div>
-<div id="site-border-right"></div>
-<div id="site-border-top"></div>
-<div id="site-border-bottom"></div>
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<header>
-  <nav class="navbar  navbar-fixed-top navbar-inverse">
-    <div class="container">
-        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">alberto<span class="accent">.ai</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#impact" class="nav-link" data-i18n="nav.impact">Impacto</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Experiencia</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">Stack</a>
+        <a href="#education" class="nav-link" data-i18n="nav.education">Formación</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn lang-toggle" id="langToggle" aria-label="Cambiar idioma" title="ES / EN">
+          <span class="lang-label" id="langLabel">EN</span>
         </button>
-
-      <div class="collapse navbar-collapse" id="navbar-collapse">
-        <ul class="nav navbar-nav ">
-          <li><a href="./index.html" title="">01 : Inicio</a></li>
-          <li><a href="./about.html"" title="">02 : Sobre mi</a></li>
-          <li><a href="./works.html" title="">03 : Experiencia de trabajo</a></li>
-          <li><a href="./competencias.html" title="">04 : Competencias</a></li>
-          <li><a href="./contact.html" title="">05 : Contacto</a></li>
-        </ul>
-
-
-      </div> 
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Tema claro / oscuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn-print" id="printBtn" title="Imprimir / Guardar PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span data-i18n="nav.pdf">PDF</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
-  </nav>
-</header>
-<!-- Add your site or app content here -->
-  <div class="hero-full-container background-image-container white-text-container" style="background-image: url('./assets/images/wallpaperbetter.com_1920x1080.jpg')"> //CAMBIAR FOTO
-    <div class="container">
-      <div class="row">
-        <div class="col-xs-12">
-          <div class="hero-full-wrapper">
-            <div class="text-content">
-              <h1>Hola,<br>
-                <span id="typed-strings">
-                  <span>Soy Alberto Daguerre</span>
-                  <span>Ingeniero Informático</span>
-                </span>
-                <span id="typed"></span>
-              </h1>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="status-pill reveal">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.status">Disponible · Madrid (Híbrido / Remoto)</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          <span class="hero-greeting" data-i18n="hero.greeting">Hola, soy</span>
+          <span class="gradient-text">Alberto Daguerre Torres</span>
+        </h1>
+
+        <div class="hero-role reveal">
+          <span class="mono-prefix">&gt;_</span>
+          <span id="typewriterText">AI Engineer | LLM Applications, Speech-to-Text &amp; Automation</span>
+          <span class="cursor" aria-hidden="true">|</span>
+        </div>
+
+        <p class="hero-summary reveal" data-i18n="hero.summary">
+          Ingeniero Informático y Máster en IA especializado en llevar productos de IA desde cero hasta producción. Creador en solitario de una plataforma premiada de análisis de vídeo con LLMs y Speech-to-Text usada por ~200 usuarios diarios en Samsung Europa.
+        </p>
+
+        <div class="hero-badges reveal">
+          <span class="badge badge-gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span data-i18n="hero.award">Best Innovator · Samsung Annual Awards 2026</span>
+          </span>
+          <span class="badge badge-cyan" data-i18n="hero.vr">IA · Realidad Virtual · Deporte &amp; Tecnología</span>
+        </div>
+
+        <div class="hero-cta reveal">
+          <a href="#impact" class="btn btn-primary">
+            <span data-i18n="hero.ctaPrimary">Ver Proyecto Estrella</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/alberto-daguerre/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+          <button class="btn btn-ghost copy-trigger" data-copy="alberto.daguerre02@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="hero.copyEmail">Copiar Email</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="profile-card spotlight-card">
+          <div class="profile-frame">
+            <img src="./assets/images/profile-samsung.jpg" alt="Alberto Daguerre Torres" class="profile-img" />
+            <div class="profile-scanline" aria-hidden="true"></div>
+          </div>
+          <div class="profile-meta">
+            <div class="meta-row">
+              <span class="meta-label" data-i18n="hero.metaRoleLabel">Rol actual</span>
+              <span class="meta-value">AI Automation Engineer @ Samsung</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label" data-i18n="hero.metaLocLabel">Ubicación</span>
+              <span class="meta-value">Pozuelo de Alarcón, Madrid</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label" data-i18n="hero.metaLangLabel">Idiomas</span>
+              <span class="meta-value" data-i18n="hero.metaLangVal">Español (Nativo) · Inglés (C1)</span>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function (event) {
-     type();
-     movingBackgroundImage();
-  });
-</script>
+    <a href="#impact" class="scroll-indicator" aria-label="Bajar a impacto">
+      <span class="mouse"><span class="wheel"></span></span>
+    </a>
+  </section>
 
+  <!-- Flagship Impact & Architecture Section -->
+  <section class="section" id="impact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="impact.tag">// PRODUCTO EN PRODUCCIÓN</span>
+        <h2 class="section-title" data-i18n="impact.title">Impacto &amp; Proyecto Estrella</h2>
+        <p class="section-subtitle" data-i18n="impact.subtitle">
+          Plataforma de IA diseñada y desarrollada en solitario de principio a fin en Samsung Electronics, en producción a nivel europeo.
+        </p>
+      </div>
 
-<script type="text/javascript" src="./main.70a66962.js"></script></body>
+      <!-- KPI Counter Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card spotlight-card reveal">
+          <div class="kpi-number">
+            <span class="counter" data-target="1358">0</span>
+          </div>
+          <div class="kpi-label" data-i18n="impact.kpi1">Vídeos analizados en 6 semanas</div>
+          <div class="kpi-sub" data-i18n="impact.kpi1Sub">Lista cerrada de canales YouTube</div>
+        </div>
 
+        <div class="kpi-card spotlight-card reveal">
+          <div class="kpi-number">
+            ~<span class="counter" data-target="10">0</span>×
+          </div>
+          <div class="kpi-label" data-i18n="impact.kpi2">Más rápido que revisión manual</div>
+          <div class="kpi-sub" data-i18n="impact.kpi2Sub">Detección temprana de fallos QA</div>
+        </div>
+
+        <div class="kpi-card spotlight-card reveal">
+          <div class="kpi-number">
+            ~<span class="counter" data-target="200">0</span>
+          </div>
+          <div class="kpi-label" data-i18n="impact.kpi3">Usuarios diarios en lanzamientos</div>
+          <div class="kpi-sub" data-i18n="impact.kpi3Sub">Departamentos en toda Europa</div>
+        </div>
+
+        <div class="kpi-card spotlight-card reveal">
+          <div class="kpi-number">
+            <span class="counter" data-target="15">0</span>
+          </div>
+          <div class="kpi-label" data-i18n="impact.kpi4">Idiomas procesados sin barrera</div>
+          <div class="kpi-sub" data-i18n="impact.kpi4Sub">Speech-to-Text local + Qwen 3.8</div>
+        </div>
+      </div>
+
+      <!-- Interactive AI Pipeline Showcase -->
+      <div class="pipeline-box spotlight-card reveal">
+        <div class="pipeline-header">
+          <div>
+            <div class="pipeline-badges">
+              <span class="pill pill-live">● <span data-i18n="pipeline.live">En Producción</span></span>
+              <span class="pill pill-award">🏆 Best Innovator · Samsung R&amp;D Poland 2026</span>
+            </div>
+            <h3 class="pipeline-title" data-i18n="pipeline.title">YouTube Video Insights AI Platform (Mobile QA)</h3>
+          </div>
+          <div class="pipeline-tech-mini">
+            <span>Python</span><span>PyTorch</span><span>Qwen 3.8</span><span>Faster Whisper</span><span>Docker</span><span>JS / HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="pipeline-flow" role="tablist" aria-label="Fases del pipeline de IA">
+          <button class="pipe-node active" data-step="0" role="tab" aria-selected="true">
+            <span class="pipe-step">01</span>
+            <span class="pipe-name" data-i18n="pipeline.s1">Ingesta YouTube</span>
+          </button>
+          <div class="pipe-arrow" aria-hidden="true">→</div>
+          <button class="pipe-node" data-step="1" role="tab" aria-selected="false">
+            <span class="pipe-step">02</span>
+            <span class="pipe-name" data-i18n="pipeline.s2">Speech-to-Text Local</span>
+          </button>
+          <div class="pipe-arrow" aria-hidden="true">→</div>
+          <button class="pipe-node" data-step="2" role="tab" aria-selected="false">
+            <span class="pipe-step">03</span>
+            <span class="pipe-name" data-i18n="pipeline.s3">Análisis LLM (Qwen 3.8)</span>
+          </button>
+          <div class="pipe-arrow" aria-hidden="true">→</div>
+          <button class="pipe-node" data-step="3" role="tab" aria-selected="false">
+            <span class="pipe-step">04</span>
+            <span class="pipe-name" data-i18n="pipeline.s4">Dashboard QA Europeo</span>
+          </button>
+        </div>
+
+        <div class="pipeline-detail" id="pipelineDetail">
+          <p id="pipelineDesc" data-i18n="pipeline.d1">
+            Monitorización automatizada de una lista cerrada de canales tecnológicos en hasta 15 idiomas tras cada lanzamiento de dispositivo (1.358 vídeos procesados en mes y medio).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="exp.tag">// TRAYECTORIA PROFESIONAL</span>
+        <h2 class="section-title" data-i18n="exp.title">Experiencia</h2>
+        <p class="section-subtitle" data-i18n="exp.subtitle">
+          De consultoría de IA generativa y DevOps cloud a liderar productos propios de automatización e IA en producción.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <!-- Samsung Electronics -->
+        <article class="timeline-item spotlight-card reveal">
+          <div class="timeline-marker active-marker"></div>
+          <div class="timeline-top">
+            <div>
+              <span class="timeline-date" data-i18n="exp.samsung.date">Ago 2025 – Actualidad</span>
+              <h3 class="timeline-role">AI Automation Engineer</h3>
+              <div class="timeline-company">Samsung Electronics · <span data-i18n="exp.samsung.loc">Madrid (Presencial, Jornada completa)</span></div>
+            </div>
+            <span class="pill pill-live" data-i18n="exp.current">Actual</span>
+          </div>
+
+          <p class="timeline-intro" data-i18n="exp.samsung.intro">
+            Automatización integral de procesos de testeo móvil con IA y programación convencional, gestionando en solitario roadmap, prioridades, desarrollo y presentaciones internacionales.
+          </p>
+
+          <div class="subprojects-grid">
+            <div class="subproject-card">
+              <h4 data-i18n="exp.samsung.p1Title">Plataforma IA de Análisis de YouTube</h4>
+              <p data-i18n="exp.samsung.p1Desc">Detección de fallos potenciales y sentimiento de usuarios en 15 idiomas. 1.358 vídeos en 6 semanas, ~200 usuarios/día y premio Best Innovator 2026 (Samsung R&amp;D Poland).</p>
+            </div>
+            <div class="subproject-card">
+              <h4 data-i18n="exp.samsung.p2Title">Voz a Texto Distribuido &amp; Audio QA</h4>
+              <p data-i18n="exp.samsung.p2Desc">Servicio STT con Faster Whisper large-v3-turbo, FastAPI, Docker GPU/CUDA e integración con Open WebUI. Evaluación automática de entonación, fluidez y pronunciación (ES/PT) con modelos locales.</p>
+            </div>
+            <div class="subproject-card">
+              <h4 data-i18n="exp.samsung.p3Title">Triaje Automático &amp; Testing en Dispositivo</h4>
+              <p data-i18n="exp.samsung.p3Desc">Resumen matinal diario de tickets priorizados y categorizados por compañero. Automatización de llamadas, mensajes y navegación en menús mediante ADB, Python, PyTorch, TensorFlow y Transformers.</p>
+            </div>
+            <div class="subproject-card">
+              <h4 data-i18n="exp.samsung.p4Title">SENSING MQA Dashboard &amp; Stakeholders</h4>
+              <p data-i18n="exp.samsung.p4Desc">Rediseño CSS alineado con el lenguaje visual de Samsung. Presentaciones periódicas en inglés a team leaders de Alemania, Italia, Ucrania, Polonia, Francia y Reino Unido.</p>
+            </div>
+          </div>
+
+          <div class="tech-tags">
+            <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Transformers</span><span>Qwen 3.8</span><span>Faster Whisper</span><span>FastAPI</span><span>Docker / CUDA</span><span>ADB</span><span>NumPy / pandas</span><span>JavaScript</span>
+          </div>
+        </article>
+
+        <!-- Cognizant -->
+        <article class="timeline-item spotlight-card reveal">
+          <div class="timeline-marker"></div>
+          <div class="timeline-top">
+            <div>
+              <span class="timeline-date" data-i18n="exp.cognizant.date">Nov 2024 – Ago 2025</span>
+              <h3 class="timeline-role">Programmer Analyst (Graduate Analyst)</h3>
+              <div class="timeline-company">Cognizant · <span data-i18n="exp.cognizant.loc">Madrid (Híbrido) · Cliente: Repsol</span></div>
+            </div>
+          </div>
+          <ul class="timeline-list">
+            <li data-i18n="exp.cognizant.b1">Creación y gestión de recursos e infraestructura cloud en Azure y AWS según las necesidades de Repsol.</li>
+            <li data-i18n="exp.cognizant.b2">Desarrollo de automatizaciones DevOps, pipelines, aplicaciones internas, dashboards y reportes en Power BI.</li>
+            <li data-i18n="exp.cognizant.b3">Priorización y asignación de tickets entrantes, con interlocución directa con cliente y coordinación entre departamentos.</li>
+          </ul>
+          <div class="tech-tags">
+            <span>Azure</span><span>AWS</span><span>DevOps</span><span>Pipelines</span><span>Power BI</span><span>Dashboards</span>
+          </div>
+        </article>
+
+        <!-- Juancho's BBQ -->
+        <article class="timeline-item spotlight-card reveal">
+          <div class="timeline-marker"></div>
+          <div class="timeline-top">
+            <div>
+              <span class="timeline-date" data-i18n="exp.juanchos.date">Ago 2024 – Sep 2024</span>
+              <h3 class="timeline-role" data-i18n="exp.juanchos.role">Desarrollador Web</h3>
+              <div class="timeline-company">Juancho's BBQ · <span data-i18n="exp.juanchos.loc">Remoto (Contrato temporal)</span></div>
+            </div>
+          </div>
+          <ul class="timeline-list">
+            <li data-i18n="exp.juanchos.b1">Diseño y desarrollo de la web completa en WordPress orientada a la autogestión por parte de un cliente sin perfil técnico.</li>
+            <li data-i18n="exp.juanchos.b2">Toma de requisitos directa, resolución autónoma de incidencias técnicas y entrega lista para producción.</li>
+          </ul>
+          <div class="tech-tags">
+            <span>WordPress</span><span>HTML</span><span>CSS</span><span>Web Design</span>
+          </div>
+        </article>
+
+        <!-- EY -->
+        <article class="timeline-item spotlight-card reveal">
+          <div class="timeline-marker"></div>
+          <div class="timeline-top">
+            <div>
+              <span class="timeline-date" data-i18n="exp.ey.date">Sep 2023 – Mar 2024</span>
+              <h3 class="timeline-role" data-i18n="exp.ey.role">Consultor Técnico (Intern)</h3>
+              <div class="timeline-company">EY Technology Solutions · <span data-i18n="exp.ey.loc">Madrid</span></div>
+            </div>
+          </div>
+          <ul class="timeline-list">
+            <li data-i18n="exp.ey.b1">Desarrollo de funcionalidades frontend y backend en un proyecto de IA generativa desplegado en Microsoft Azure.</li>
+            <li data-i18n="exp.ey.b2">Integración de llamadas a GPT, diseño de prompts, automatización, scripting, testing y optimización de respuestas.</li>
+          </ul>
+          <div class="tech-tags">
+            <span>Azure</span><span>Generative AI</span><span>GPT</span><span>Prompt Engineering</span><span>Python</span><span>Testing</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Other Experiences & Volunteering -->
+      <div class="extra-exp reveal">
+        <button class="extra-toggle" id="extraToggle" aria-expanded="false">
+          <span data-i18n="exp.extraToggle">Otras experiencias de liderazgo, campamentos internacionales y voluntariado</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="extra-content" id="extraContent">
+          <div class="extra-grid">
+            <div class="extra-card">
+              <span class="extra-date" data-i18n="exp.extra1Date">Jul 2023 · Castilla y León</span>
+              <h4 data-i18n="exp.extra1Title">Monitor de Ocio y Tiempo Libre — Grupo Joven</h4>
+              <p data-i18n="exp.extra1Desc">Campamento de 15 días (24h/día) coordinando y cuidando a un grupo de 50 niños.</p>
+            </div>
+            <div class="extra-card">
+              <span class="extra-date" data-i18n="exp.extra2Date">Oct 2022 · Voluntariado</span>
+              <h4 data-i18n="exp.extra2Title">Animador — Fundación También</h4>
+              <p data-i18n="exp.extra2Desc">Organización de juegos y actividades inclusivas con personas con distintas discapacidades.</p>
+            </div>
+            <div class="extra-card">
+              <span class="extra-date" data-i18n="exp.extra3Date">Jul 2022 · Pozuelo de Alarcón</span>
+              <h4 data-i18n="exp.extra3Title">Monitor de Ocio — CDE PRODET</h4>
+              <p data-i18n="exp.extra3Desc">Campamento urbano de verano de 15 días enfocado en deporte y dinamización.</p>
+            </div>
+            <div class="extra-card">
+              <span class="extra-date" data-i18n="exp.extra4Date">Experiencia internacional · Canadá</span>
+              <h4 data-i18n="exp.extra4Title">Monitor de Campamento en Canadá</h4>
+              <p data-i18n="exp.extra4Desc">Inmersión en entorno angloparlante liderando actividades de campamento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Languages Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="skills.tag">// COMPETENCIAS TÉCNICAS</span>
+        <h2 class="section-title" data-i18n="skills.title">Stack Tecnológico</h2>
+        <p class="section-subtitle" data-i18n="skills.subtitle">
+          Herramientas que utilizo a diario para construir sistemas de IA, APIs escalables, automatización móvil e infraestructura cloud.
+        </p>
+      </div>
+
+      <div class="skills-filter reveal" role="tablist" aria-label="Filtrar tecnologías">
+        <button class="filter-btn active" data-filter="all" data-i18n="skills.fAll">Todo</button>
+        <button class="filter-btn" data-filter="ai" data-i18n="skills.fAi">IA, LLMs &amp; Audio</button>
+        <button class="filter-btn" data-filter="eng" data-i18n="skills.fEng">Backend, Cloud &amp; DevOps</button>
+        <button class="filter-btn" data-filter="vr" data-i18n="skills.fVr">Web, VR &amp; Otros</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group spotlight-card reveal" data-category="ai">
+          <div class="skill-group-head">
+            <span class="skill-icon">🧠</span>
+            <h3 data-i18n="skills.g1">IA, LLMs &amp; Speech-to-Text</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill core">PyTorch</span>
+            <span class="skill-pill core">LLMs (Qwen 3.8 / GPT)</span>
+            <span class="skill-pill core">Faster Whisper</span>
+            <span class="skill-pill core">Transformers (HF)</span>
+            <span class="skill-pill">TensorFlow</span>
+            <span class="skill-pill">NLP</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">NumPy</span>
+            <span class="skill-pill">pandas</span>
+            <span class="skill-pill">Open WebUI</span>
+          </div>
+        </div>
+
+        <div class="skill-group spotlight-card reveal" data-category="eng">
+          <div class="skill-group-head">
+            <span class="skill-icon">⚙️</span>
+            <h3 data-i18n="skills.g2">Ingeniería, Backend &amp; Cloud</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill core">Python</span>
+            <span class="skill-pill core">FastAPI</span>
+            <span class="skill-pill core">Docker &amp; GPU/CUDA</span>
+            <span class="skill-pill core">PostgreSQL</span>
+            <span class="skill-pill core">Microsoft Azure</span>
+            <span class="skill-pill">AWS</span>
+            <span class="skill-pill">C#</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">ADB (Android Debug Bridge)</span>
+            <span class="skill-pill">Git / GitHub</span>
+          </div>
+        </div>
+
+        <div class="skill-group spotlight-card reveal" data-category="vr">
+          <div class="skill-group-head">
+            <span class="skill-icon">🎮</span>
+            <h3 data-i18n="skills.g3">Web, Datos &amp; Realidad Virtual</h3>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill">HTML5 &amp; CSS3</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Power BI</span>
+            <span class="skill-pill">Unity</span>
+            <span class="skill-pill">Unreal Engine</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">R</span>
+            <span class="skill-pill">YAML / XML</span>
+            <span class="skill-pill">WordPress</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages & Soft Skills Bar -->
+      <div class="lang-soft-grid reveal">
+        <div class="info-panel spotlight-card">
+          <h3 data-i18n="skills.langTitle">Idiomas</h3>
+          <div class="lang-bars">
+            <div class="lang-item">
+              <div class="lang-head">
+                <span data-i18n="skills.es">Español</span>
+                <span class="mono-tag" data-i18n="skills.esLevel">Nativo</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+            </div>
+            <div class="lang-item">
+              <div class="lang-head">
+                <span data-i18n="skills.en">Inglés</span>
+                <span class="mono-tag" data-i18n="skills.enLevel">C1 · Uso diario internacional</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 90%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel spotlight-card">
+          <h3 data-i18n="skills.softTitle">Competencias Clave</h3>
+          <div class="soft-list">
+            <span class="soft-chip" data-i18n="skills.s1">Resolución de problemas</span>
+            <span class="soft-chip" data-i18n="skills.s2">Aprendizaje continuo y adaptabilidad</span>
+            <span class="soft-chip" data-i18n="skills.s3">Comunicación internacional</span>
+            <span class="soft-chip" data-i18n="skills.s4">Pensamiento crítico</span>
+            <span class="soft-chip" data-i18n="skills.s5">Trabajo en equipo y autonomía</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Certifications Section -->
+  <section class="section section-alt" id="education">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" data-i18n="edu.tag">// BASE ACADÉMICA</span>
+        <h2 class="section-title" data-i18n="edu.title">Formación &amp; Certificaciones</h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card spotlight-card reveal">
+          <span class="edu-date">Feb 2024 – Ene 2025</span>
+          <h3 data-i18n="edu.m1Title">Máster en Inteligencia Artificial</h3>
+          <div class="edu-school">EIP International Business School</div>
+          <p class="edu-desc" data-i18n="edu.m1Desc">
+            <strong>TFM:</strong> Modelo de IA que, a partir de especificaciones de teléfonos móviles, predice el rango óptimo de precio de lanzamiento para maximizar rentabilidad. Entrenamiento práctico de múltiples modelos.
+          </p>
+        </div>
+
+        <div class="edu-card spotlight-card reveal">
+          <span class="edu-date">2020 – 2024</span>
+          <h3 data-i18n="edu.g1Title">Grado en Ingeniería Informática</h3>
+          <div class="edu-school">Universidad CEU San Pablo</div>
+          <p class="edu-desc" data-i18n="edu.g1Desc">
+            Sólida base en arquitectura de software, algoritmos, estructuras de datos, bases de datos e ingeniería de sistemas.
+          </p>
+        </div>
+
+        <div class="edu-card spotlight-card reveal">
+          <span class="edu-date">Sep 2020 – May 2024</span>
+          <h3 data-i18n="edu.vrTitle">Título Propio de Realidad Virtual (PlayStation)</h3>
+          <div class="edu-school">Universidad CEU San Pablo</div>
+          <p class="edu-desc" data-i18n="edu.vrDesc">
+            Especialización paralela en desarrollo de experiencias inmersivas, entornos 3D e interacción en tiempo real (Unity / Unreal).
+          </p>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="certs-wrapper reveal">
+        <div class="certs-header">
+          <h3 data-i18n="edu.certsTitle">Certificaciones Destacadas</h3>
+          <button class="btn-link" id="certsToggle" data-i18n="edu.certsAll">Ver todas (13)</button>
+        </div>
+
+        <div class="certs-grid" id="certsGrid">
+          <div class="cert-card spotlight-card">
+            <span class="cert-issuer">ISMS Forum</span>
+            <h4>Certified Artificial Intelligence Professional</h4>
+            <span class="cert-date" data-i18n="edu.c1Date">Oct 2026 – Dic 2031</span>
+          </div>
+          <div class="cert-card spotlight-card">
+            <span class="cert-issuer">Microsoft</span>
+            <h4>Azure AI Fundamentals (AI-900)</h4>
+            <span class="cert-date">17 Oct 2024</span>
+          </div>
+          <div class="cert-card spotlight-card">
+            <span class="cert-issuer">Microsoft</span>
+            <h4>Azure Fundamentals (AZ-900)</h4>
+            <span class="cert-date">11 Oct 2023</span>
+          </div>
+          <div class="cert-card spotlight-card">
+            <span class="cert-issuer">Amazon Web Services</span>
+            <h4>AWS Academy Cloud Foundations</h4>
+            <span class="cert-date">20 Abr 2023</span>
+          </div>
+          <div class="cert-card spotlight-card">
+            <span class="cert-issuer">Harvard Business Impact Education</span>
+            <h4>Leadership</h4>
+            <span class="cert-date" data-i18n="edu.cCred">Credencial verificada</span>
+          </div>
+          <div class="cert-card spotlight-card">
+            <span class="cert-issuer">Cisco</span>
+            <h4>Introduction to IoT</h4>
+            <span class="cert-date" data-i18n="edu.cCred">Credencial verificada</span>
+          </div>
+
+          <!-- Extra hidden certs toggled by button -->
+          <div class="cert-card spotlight-card cert-extra">
+            <span class="cert-issuer">EIP International Business School</span>
+            <h4>Artificial Intelligence Master Degree</h4>
+            <span class="cert-date">2025</span>
+          </div>
+          <div class="cert-card spotlight-card cert-extra">
+            <span class="cert-issuer">LinkedIn</span>
+            <h4>Software Design: Modeling with UML</h4>
+            <span class="cert-date" data-i18n="edu.cCred">Credencial verificada</span>
+          </div>
+          <div class="cert-card spotlight-card cert-extra">
+            <span class="cert-issuer">Universidad CEU</span>
+            <h4>Leadership Badge</h4>
+            <span class="cert-date">2021 – 2022</span>
+          </div>
+          <div class="cert-card spotlight-card cert-extra">
+            <span class="cert-issuer">Canvas Credentials (Badgr)</span>
+            <h4>Liderazgo: Delegado de Grupo</h4>
+            <span class="cert-date" data-i18n="edu.cCred">Credencial verificada</span>
+          </div>
+          <div class="cert-card spotlight-card cert-extra">
+            <span class="cert-issuer">International English Test</span>
+            <h4>English Certificate</h4>
+            <span class="cert-date">C1</span>
+          </div>
+          <div class="cert-card spotlight-card cert-extra">
+            <span class="cert-issuer">Proyecta Sports</span>
+            <h4>Monitor de Ocio y Tiempo Libre</h4>
+            <span class="cert-date">2021</span>
+          </div>
+          <div class="cert-card spotlight-card cert-extra">
+            <span class="cert-issuer">DGT</span>
+            <h4>Permiso de Conducir (B)</h4>
+            <span class="cert-date">2022</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box spotlight-card reveal">
+        <div class="contact-left">
+          <span class="section-tag" data-i18n="contact.tag">// CONECTEMOS</span>
+          <h2 class="section-title" data-i18n="contact.title">¿Hablamos de IA y Producto?</h2>
+          <p class="contact-text" data-i18n="contact.text">
+            Abierto a oportunidades como AI Engineer / Applied AI Engineer en Madrid (híbrido o remoto). Si buscas a alguien capaz de llevar ideas de IA a producción de forma autónoma y con impacto medible, escríbeme.
+          </p>
+        </div>
+
+        <div class="contact-cards">
+          <div class="contact-item copy-trigger" data-copy="alberto.daguerre02@gmail.com" role="button" tabindex="0">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <span class="contact-label">Email</span>
+              <span class="contact-val">alberto.daguerre02@gmail.com</span>
+            </div>
+            <span class="copy-hint" data-i18n="contact.copy">Copiar</span>
+          </div>
+
+          <div class="contact-item copy-trigger" data-copy="+34 619 646 044" role="button" tabindex="0">
+            <div class="contact-icon">📱</div>
+            <div>
+              <span class="contact-label" data-i18n="contact.phoneLabel">Teléfono</span>
+              <span class="contact-val">+34 619 646 044</span>
+            </div>
+            <span class="copy-hint" data-i18n="contact.copy">Copiar</span>
+          </div>
+
+          <a href="https://www.linkedin.com/in/alberto-daguerre/" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div class="contact-icon">💼</div>
+            <div>
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-val">linkedin.com/in/alberto-daguerre</span>
+            </div>
+            <span class="copy-hint">↗</span>
+          </a>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <span class="contact-label" data-i18n="contact.locLabel">Ubicación</span>
+              <span class="contact-val">Pozuelo de Alarcón, Madrid, España</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Alberto Daguerre Torres · <span data-i18n="footer.updated">Actualizado a 27 de diciembre de 2026</span></p>
+      <p class="footer-note" data-i18n="footer.built">Diseñado para AI Engineering · HTML / CSS / JS</p>
+    </div>
+  </footer>
+
+  <script src="./js/i18n.js"></script>
+  <script src="./js/main.js"></script>
+</body>
 </html>
